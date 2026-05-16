@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushwaha's Taste – Food Delivery</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="sen.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<!-- This Project made by Deepak Kushwaha From Arthala BCA 3rd Yaer  -->
+ 
+</head>
+<body>
+
+  <!-- ==================== LOADER ==================== -->
+  <div id="loader">
+    <div class="loader-logo">Kushwaha's <span>Taste</span></div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+    <p style="color:rgba(255,255,255,0.6);font-size:.82rem;">Serving happiness to your door…</p>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container"></div>
+
+  <!-- ==================== CART FAB ==================== -->
+  <button id="cart-fab" onclick="showCart()">
+    <i class="fas fa-shopping-bag"></i>
+    <span id="cart-label">0 items • ₹0</span>
+    <span class="cart-count" id="cart-count">0</span>
+  </button>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="nav-logo" onclick="showHome()">Kushwaha's<span> Taste</span></a>
+      <div class="nav-location">
+        <i class="fas fa-map-marker-alt"></i>
+        <span id="nav-city">New Delhi</span>
+        <i class="fas fa-chevron-down" style="font-size:.7rem"></i>
+      </div>
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search restaurants or dishes…" id="nav-search-input" onkeydown="handleNavSearch(event)" />
+      </div>
+      <div class="nav-links">
+        <button class="nav-icon-btn theme-toggle" id="theme-btn" title="Toggle dark mode" onclick="toggleTheme()"></button>
+        <div id="nav-auth-btns">
+          <button class="nav-btn nav-btn-ghost" onclick="openModal('login')">Login</button>
+          <button class="nav-btn nav-btn-fill" onclick="openModal('register')">Sign Up</button>
+        </div>
+        <div id="nav-user-area" style="display:none; align-items:center; gap:8px;">
+          <div class="nav-avatar" id="nav-avatar" onclick="showDashboard()" title="My Profile"></div>
+          <button class="nav-btn nav-btn-ghost" onclick="logout()" style="color:var(--red)">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MOBILE SIDEBAR ==================== -->
+  <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+  <div id="mobile-sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+    <div class="nav-logo" style="margin-bottom:24px">Kushwaha's<span> Taste</span></div>
+    <nav class="sidebar-links">
+      <a href="#hero" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-home"></i> Home</a>
+      <a href="#restaurants" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-utensils"></i> Restaurants</a>
+      <a href="#food-items" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-fire"></i> Trending</a>
+      <a href="#offers" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-tag"></i> Offers</a>
+      <a href="#about" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-info-circle"></i> About</a>
+      <a href="#contact" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-envelope"></i> Contact</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <div id="sidebar-auth">
+      <button class="nav-btn nav-btn-fill" style="width:100%;margin-bottom:10px;padding:12px" onclick="openModal('login');closeSidebar()">Login</button>
+      <button class="nav-btn" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:99px;font-weight:600" onclick="openModal('register');closeSidebar()">Sign Up</button>
+    </div>
+    <div id="sidebar-user" style="display:none">
+      <button class="sidebar-link" onclick="showDashboard();closeSidebar()" style="width:100%"><i class="fas fa-user"></i> My Profile</button>
+      <button class="sidebar-link" onclick="logout();closeSidebar()" style="width:100%;color:var(--red)"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SITE WRAPPER ==================== -->
+  <div id="main-site">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="hero-badge"><i class="fas fa-bolt"></i> 30-Minute Delivery Guaranteed</div>
+          <h1 class="hero-title">
+            Order Food<br>You'll Love,<br><span class="accent">Delivered Fast</span>
+          </h1>
+          <p class="hero-sub">Discover 5000+ restaurants near you. From street food to fine dining—at your fingertips.</p>
+          <div class="hero-search-box">
+            <div class="hero-search-top">
+              <i class="fas fa-map-marker-alt" style="color:var(--red)"></i>
+              <input type="text" placeholder="Search for restaurants, dishes, cuisines…" id="hero-search" />
+              <button class="hero-search-btn" onclick="scrollToRestaurants()">
+                <i class="fas fa-search"></i> Search
+              </button>
+            </div>
+            <div class="hero-tags">
+              <span class="hero-tag" onclick="filterByTag('Pizza')">🍕 Pizza</span>
+              <span class="hero-tag" onclick="filterByTag('Burger')">🍔 Burger</span>
+              <span class="hero-tag" onclick="filterByTag('Biryani')">🍚 Biryani</span>
+              <span class="hero-tag" onclick="filterByTag('Sushi')">🍱 Sushi</span>
+              <span class="hero-tag" onclick="filterByTag('Desserts')">🍰 Desserts</span>
+              <span class="hero-tag" onclick="filterByTag('Chinese')">🥢 Chinese</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>5K+</strong><span>Restaurants</span></div>
+            <div class="hero-stat"><strong>50K+</strong><span>Happy Foodies</span></div>
+            <div class="hero-stat"><strong>4.8★</strong><span>Avg Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-right" id="hero-cards">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </section>
+<!-- This Project made by Deepak Kushwaha From Arthala BCA 3rd Yaer  -->
+    <!-- CATEGORIES -->
+    <section id="categories">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-eyebrow"><i class="fas fa-th-large"></i> Categories</div>
+          <h2 class="section-title">What Are You Craving?</h2>
+          <p class="section-sub">Explore hundreds of cuisines and food categories from the best restaurants in your city.</p>
+        </div>
+        <div class="cat-grid" id="cat-grid"><!-- JS --></div>
+      </div>
+    </section>
+
+    <!-- FEATURED RESTAURANTS -->
+    <section id="restaurants">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-eyebrow"><i class="fas fa-store"></i> Restaurants</div>
+          <h2 class="section-title">Top Restaurants Near You</h2>
+          <p class="section-sub">Handpicked spots with the best ratings, fastest delivery, and exclusive offers.</p>
+        </div>
+        <div class="filter-bar reveal" id="filter-bar">
+          <button class="filter-btn active" onclick="filterRestaurants('all',this)">All</button>
+          <button class="filter-btn" onclick="filterRestaurants('Fast Food',this)">Fast Food</button>
+          <button class="filter-btn" onclick="filterRestaurants('Indian',this)">Indian</button>
+          <button class="filter-btn" onclick="filterRestaurants('Chinese',this)">Chinese</button>
+          <button class="filter-btn" onclick="filterRestaurants('Italian',this)">Italian</button>
+          <button class="filter-btn" onclick="filterRestaurants('Desserts',this)">Desserts</button>
+          <button class="filter-btn" onclick="filterRestaurants('Healthy',this)">Healthy</button>
+        </div>
+        <div class="rest-grid" id="rest-grid"><!-- JS --></div>
+      </div>
+    </section>
+
+    <!-- TRENDING FOOD ITEMS -->
+    <section id="food-items">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-eyebrow"><i class="fas fa-fire"></i> Trending</div>
+          <h2 class="section-title">Most Loved Dishes</h2>
+          <p class="section-sub">The dishes everyone's talking about. Order now before they sell out!</p>
+        </div>
+        <div class="food-grid" id="food-grid"><!-- JS --></div>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-eyebrow"><i class="fas fa-tag"></i> Deals & Offers</div>
+          <h2 class="section-title">Today's Best Deals</h2>
+          <p class="section-sub">Exclusive discounts just for you. Limited time only—grab them before they're gone!</p>
+        </div>
+        <div class="offers-grid" id="offers-grid"><!-- JS --></div>
+      </div>
+    </section>
+
+    <!-- ABOUT / HOW IT WORKS -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="how-grid">
+          <div class="how-img-side reveal">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop" alt="Food delivery" />
+            <div class="how-img-float">
+              <div class="how-img-float-title">Lightning Fast Delivery</div>
+              <div class="how-img-float-sub">Average delivery time</div>
+              <div class="how-img-float-rating">
+                <i class="fas fa-bolt"></i>
+                <span style="color:var(--text);font-weight:800;font-size:1.1rem">28 min</span>
+              </div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <div class="section-header" style="text-align:left;margin-bottom:36px">
+              <div class="section-eyebrow"><i class="fas fa-info-circle"></i> How It Works</div>
+              <h2 class="section-title">Order in 3 Simple Steps</h2>
+              <p class="section-sub">From craving to doorstep in under 30 minutes. It's that easy.</p>
+            </div>
+            <div class="how-steps">
+              <div class="how-step">
+                <div class="how-step-num">1</div>
+                <div class="how-step-body">
+                  <div class="how-step-title">Choose Your Restaurant</div>
+                  <div class="how-step-desc">Browse thousands of restaurants, filter by cuisine, ratings, and delivery time to find exactly what you're craving.</div>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-step-num">2</div>
+                <div class="how-step-body">
+                  <div class="how-step-title">Customize & Add to Cart</div>
+                  <div class="how-step-desc">Personalize your order, apply promo codes, and enjoy exclusive deals. Secure checkout with multiple payment options.</div>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-step-num">3</div>
+                <div class="how-step-body">
+                  <div class="how-step-title">Track & Enjoy</div>
+                  <div class="how-step-desc">Real-time GPS tracking of your delivery rider. Fresh, hot food delivered right to your doorstep—every time.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-eyebrow"><i class="fas fa-heart"></i> Reviews</div>
+          <h2 class="section-title">What Our Foodies Say</h2>
+          <p class="section-sub">Don't just take our word for it — hear from thousands of happy customers.</p>
+        </div>
+        <div class="test-grid" id="test-grid"><!-- JS --></div>
+      </div>
+    </section>
+
+    <!-- APP DOWNLOAD -->
+    <section id="app-download">
+      <div class="section-inner app-inner">
+        <div class="app-text reveal">
+          <div class="section-eyebrow"><i class="fas fa-mobile-alt"></i> Get the App</div>
+          <h2 class="app-title">Food Delivery<br>at Your Fingertips</h2>
+          <p class="app-desc">Download the Kushwaha's Taste app and get exclusive app-only deals, real-time tracking, and lightning-fast ordering. Available on iOS and Android.</p>
+          <div class="app-btns">
+            <a href="#" class="app-store-btn">
+              <i class="fab fa-apple"></i>
+              <div class="app-store-label"><small>Download on the</small><strong>App Store</strong></div>
+            </a>
+            <a href="#" class="app-store-btn">
+              <i class="fab fa-google-play"></i>
+              <div class="app-store-label"><small>Get it on</small><strong>Google Play</strong></div>
+            </a>
+          </div>
+          <div class="app-stats-row">
+            <div class="app-stat"><strong>4.9★</strong><span>App Store Rating</span></div>
+            <div class="app-stat"><strong>2M+</strong><span>Downloads</span></div>
+            <div class="app-stat"><strong>50K+</strong><span>Reviews</span></div>
+          </div>
+        </div>
+        <div class="app-phones reveal reveal-delay-2">
+          <div class="app-phone">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&auto=format&fit=crop" alt="App screen" />
+          </div>
+          <div class="app-phone tall">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&auto=format&fit=crop" alt="App food" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-inner">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="section-header" style="text-align:left">
+              <div class="section-eyebrow"><i class="fas fa-envelope"></i> Contact Us</div>
+              <h2 class="section-title">We'd Love To<br>Hear From You</h2>
+              <p class="section-sub">Got a question, partnership idea, or feedback? Our team is always here to help.</p>
+            </div>
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <div class="contact-item-title">Our HQ</div>
+                  <div class="contact-item-val"> Anand Industrial Estate, Mohan Nagar, Ghaziabad, Uttar Pradesh 201007 </div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                  <div class="contact-item-title">Support Hotline</div>
+                  <div class="contact-item-val">+91 8076727710 (24/7 available)</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <div class="contact-item-title">Email Us</div>
+                  <div class="contact-item-val">Kushwaha@gmail.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-card reveal reveal-delay-2">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:6px">Send a Message</h3>
+            <p style="color:var(--text2);font-size:.88rem;margin-bottom:24px">We usually respond within 24 hours.</p>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" class="form-control" placeholder="Rahul" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" class="form-control" placeholder="Sharma" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" class="form-control" placeholder="rahul@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" class="form-control" placeholder="How can we help?" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea class="form-control" placeholder="Write your message here…"></textarea>
+            </div>
+            <button class="btn-submit" onclick="handleContactSubmit()">
+              <i class="fas fa-paper-plane" style="margin-right:8px"></i>Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="nav-logo">Kushwaha's<span style="color:var(--orange)"> Taste</span></div>
+            <p>Delivering happiness since 2020. We connect food lovers with the best restaurants in their city, ensuring every meal is a memorable experience.</p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <div class="footer-links">
+              <a href="#about">About Us</a>
+              <a href="#">Careers <span class="badge-new">Hiring</span></a>
+              <a href="#">Blog</a>
+              <a href="#">Press</a>
+              <a href="#">Investor Relations</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>For Restaurants</h4>
+            <div class="footer-links">
+              <a href="#">Partner With Us</a>
+              <a href="#">Restaurant Dashboard</a>
+              <a href="#">Advertise</a>
+              <a href="#">Affiliate Program</a>
+              <a href="#">API Integration</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Help & Legal</h4>
+            <div class="footer-links">
+              <a href="#contact">Contact Support</a>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+              <a href="#">Cookie Policy</a>
+              <a href="#">Sitemap</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Kushwaha's Taste Technologies Pvt. Ltd. All rights reserved.</p>
+          <div class="footer-badges">
+            <span class="footer-badge">🔒 PCI DSS Secure</span>
+            <span class="footer-badge">🏆 Best Food App 2024</span>
+            <span class="footer-badge">🌱 Carbon Neutral</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- end #main-site -->
+
+  <!-- ==================== DASHBOARD PAGE ==================== -->
+  <div id="dashboard-page">
+    <div class="dash-hero">
+      <div class="dash-hero-inner">
+        <div class="dash-greeting">
+          <p>Welcome back 👋</p>
+          <h1 id="dash-name">Foodie</h1>
+        </div>
+        <div class="dash-profile-card">
+          <div class="dash-avatar-big" id="dash-avatar"></div>
+          <div>
+            <div class="dash-profile-name" id="dash-profile-name"></div>
+            <div class="dash-profile-email" id="dash-profile-email"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-inner">
+      <div class="dash-stats">
+        <div class="dash-stat-card reveal">
+          <div class="dash-stat-icon red"><i class="fas fa-shopping-bag"></i></div>
+          <div><div class="dash-stat-val">12</div><div class="dash-stat-label">Total Orders</div></div>
+        </div>
+        <div class="dash-stat-card reveal reveal-delay-1">
+          <div class="dash-stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div><div class="dash-stat-val">11</div><div class="dash-stat-label">Delivered</div></div>
+        </div>
+        <div class="dash-stat-card reveal reveal-delay-2">
+          <div class="dash-stat-icon orange"><i class="fas fa-heart"></i></div>
+          <div><div class="dash-stat-val">8</div><div class="dash-stat-label">Favourites</div></div>
+        </div>
+        <div class="dash-stat-card reveal reveal-delay-3">
+          <div class="dash-stat-icon yellow"><i class="fas fa-star"></i></div>
+          <div><div class="dash-stat-val">₹2,840</div><div class="dash-stat-label">Total Saved</div></div>
+        </div>
+      </div>
+
+      <div class="dash-section-title"><i class="fas fa-history"></i> Recent Orders</div>
+      <div class="dash-orders" id="dash-orders"><!-- JS --></div>
+
+      <div class="dash-section-title"><i class="fas fa-heart"></i> Favourite Items</div>
+      <div class="dash-favs" id="dash-favs"><!-- JS --></div>
+
+      <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+    </div>
+  </div>
+<!-- This Project made by Deepak Kushwaha From Arthala BCA 3rd Yaer  -->
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-logo">Kushwaha's<span> Taste</span></div>
+      <div class="modal-sub">Your favourite food, delivered to your door.</div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="login-tab" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" id="register-tab" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <div class="social-login-btns" style="margin-bottom:16px">
+          <button class="social-login-btn" onclick="showToast('Google login coming soon!','warning')"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+          <button class="social-login-btn" onclick="showToast('Facebook login coming soon!','warning')"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
+        </div>
+        <div class="auth-divider">or login with email</div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-control" id="login-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+            <span class="password-toggle" onclick="togglePwd('login-password',this)"><i class="fas fa-eye"></i></span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <label style="display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text2);cursor:pointer">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" style="font-size:.85rem;color:var(--red);font-weight:600" onclick="showToast('Reset link sent to your email!','success')">Forgot password?</a>
+        </div>
+        <button class="btn-submit" onclick="doLogin()">Login to Kushwaha's Taste</button>
+        <div class="auth-switch">Don't have an account? <a onclick="switchTab('register')">Register free</a></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" style="display:none">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" class="form-control" id="reg-fname" placeholder="Rahul" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" class="form-control" id="reg-lname" placeholder="Sharma" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="reg-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" id="reg-phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-control" id="reg-password" placeholder="Min. 6 characters" onkeydown="if(event.key==='Enter')doRegister()" />
+            <span class="password-toggle" onclick="togglePwd('reg-password',this)"><i class="fas fa-eye"></i></span>
+          </div>
+        </div>
+        <p style="font-size:.78rem;color:var(--text3);margin-bottom:20px">By registering, you agree to our <a href="#" style="color:var(--red)">Terms</a> and <a href="#" style="color:var(--red)">Privacy Policy</a>.</p>
+        <button class="btn-submit" onclick="doRegister()">Create Free Account</button>
+        <div class="auth-switch">Already have an account? <a onclick="switchTab('login')">Login</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+   <!-- This Project made by Deepak Kushwaha From Arthala BCA 3rd Yaer  -->
+ <script src="sed.js"></script>
+</body>
+</html>
